@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f8c">
+<title>سینا | پخش محتوای پزشکی</title>
+<style>
+:root{--ink:#15313b;--muted:#647b83;--teal:#087f8c;--mint:#e8f7f5;--paper:#f6fafb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+header{background:#fff;border-bottom:1px solid #e4eef0;position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;color:var(--teal)}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:26px}
+nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-size:14px}nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(125deg,#e5f7f5,#f3fbfc 60%,#e8f0ff);padding:64px 22px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.4fr .8fr;gap:35px;align-items:center}
+.eyebrow{color:var(--teal);font-weight:bold;font-size:13px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.4;margin:10px 0}.hero p{color:var(--muted);max-width:650px}
+.hero-card{background:#fff;border:1px solid #dceced;border-radius:24px;padding:25px;box-shadow:0 15px 45px #0c596012}
+.hero-card .cross{font-size:64px;color:var(--teal);text-align:center}.hero-card strong{display:block;text-align:center;font-size:19px}
+.search-wrap{max-width:1120px;margin:-22px auto 0;padding:0 22px;position:relative}
+.search{width:100%;padding:17px 20px;border:1px solid #dbe8ea;border-radius:16px;background:#fff;font:inherit;box-shadow:0 8px 28px #17454d0c;outline:none}
+.search:focus{border-color:var(--teal)}
+main{max-width:1120px;margin:42px auto;padding:0 22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+h2{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 24px}
+.filter{border:1px solid #d9e8e9;background:#fff;color:var(--muted);padding:8px 15px;border-radius:30px;cursor:pointer;font:inherit;font-size:13px}
+.filter.active,.filter:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid #e3edef;border-radius:18px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #164c5512}
+.thumb{height:150px;background:linear-gradient(135deg,#d9f1ef,#edf5ff);display:grid;place-items:center;font-size:48px;color:var(--teal);position:relative}
+.tag{position:absolute;right:13px;top:12px;background:#ffffffdf;color:var(--teal);padding:4px 10px;border-radius:20px;font-size:11px}
+.card-body{padding:17px}.card h3{font-size:17px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.play{border:0;background:var(--teal);color:white;border-radius:10px;padding:8px 13px;cursor:pointer;font:inherit;font-size:12px}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center}
+.about{margin-top:55px;background:var(--mint);border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.about p{color:var(--muted);font-size:14px;margin-bottom:0}
+.notice{font-size:12px;color:#6d7478;background:#fff;border:1px solid #e7ecec;border-radius:14px;padding:14px;margin-top:20px}
+footer{margin-top:55px;background:#12343d;color:#d7e8e9;padding:28px 22px;text-align:center;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#071d22c9;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}.modal-box{width:min(700px,100%);background:#fff;border-radius:20px;padding:20px}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{border:0;background:#edf4f5;border-radius:10px;padding:7px 12px;cursor:pointer;font-size:18px}
+.video-placeholder{aspect-ratio:16/9;background:#102f37;border-radius:14px;display:grid;place-items:center;color:white;text-align:center;margin-top:15px;padding:20px}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.hero-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}nav a{margin:0 4px}.about{grid-template-columns:1fr}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.nav{padding:12px 15px}nav a{font-size:12px}.hero{padding:42px 18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand"><span class="logo">+</span> سینا</div>
+  <nav><a href="#videos">ویدئوها</a><a href="#about">درباره سینا</a></nav>
+</div></header>
+<section class="hero"><div class="hero-inner">
+  <div><span class="eyebrow">دانش پزشکی، ساده و در دسترس</span><h1>یادگیری پزشکی را<br>از سینا شروع کن</h1>
+  <p>مجموعه‌ای از محتوای آموزشی پزشکی و سلامت؛ برای آشنایی بهتر با بدن، پیشگیری و مفاهیم پایه سلامت.</p></div>
+  <div class="hero-card"><div class="cross">✚</div><strong>آموزش آگاهانه، زندگی سالم‌تر</strong><p style="text-align:center;font-size:13px">محتوای آموزشی برای همه</p></div>
+</div></section>
+<div class="search-wrap"><input id="search" class="search" type="search" placeholder="جست‌وجو در محتوای پزشکی سینا..."></div>
+<main>
+  <section id="videos">
+    <div class="section-head"><div><h2>محتوای آموزشی</h2><p class="sub">موضوع مورد نظرت را انتخاب کن</p></div></div>
+    <div class="filters">
+      <button class="filter active" data-category="همه">همه</button>
+      <button class="filter" data-category="سلامت عمومی">سلامت عمومی</button>
+      <button class="filter" data-category="آناتومی">آناتومی</button>
+      <button class="filter" data-category="کمک‌های اولیه">کمک‌های اولیه</button>
+      <button class="filter" data-category="تغذیه">تغذیه</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-category="سلامت عمومی" data-title="خواب سالم و اهمیت آن">
+        <div class="thumb">☾<span class="tag">سلامت عمومی</span></div>
+        <div class="card-body"><h3>خواب سالم و اهمیت آن</h3><p>آشنایی با نقش خواب در سلامت جسم و ذهن.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="خواب سالم و اهمیت آن">مشاهده</button></div></div>
+      </article>
+      <article class="card" data-category="آناتومی" data-title="آشنایی با قلب">
+        <div class="thumb">♡<span class="tag">آناتومی</span></div>
+        <div class="card-body"><h3>آشنایی با قلب</h3><p>نگاهی ساده به ساختار و کارکرد قلب انسان.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="آشنایی با قلب">مشاهده</button></div></div>
+      </article>
+      <article class="card" data-category="کمک‌های اولیه" data-title="اصول اولیه کمک‌های اولیه">
+        <div class="thumb">✚<span class="tag">کمک‌های اولیه</span></div>
+        <div class="card-body"><h3>اصول اولیه کمک‌های اولیه</h3><p>آشنایی مقدماتی با ایمنی و درخواست کمک تخصصی.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="اصول اولیه کمک‌های اولیه">مشاهده</button></div></div>
+      </article>
+      <article class="card" data-category="تغذیه" data-title="اصول تغذیه متعادل">
+        <div class="thumb">🍎<span class="tag">تغذیه</span></div>
+        <div class="card-body"><h3>اصول تغذیه متعادل</h3><p>آشنایی با گروه‌های غذایی و تنوع در وعده‌ها.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="اصول تغذیه متعادل">مشاهده</button></div></div>
+      </article>
+      <article class="card" data-category="سلامت عمومی" data-title="چرا شستن دست‌ها مهم است">
+        <div class="thumb">🫧<span class="tag">سلامت عمومی</span></div>
+        <div class="card-body"><h3>چرا شستن دست‌ها مهم است؟</h3><p>نقش بهداشت دست در کاهش انتقال آلودگی‌ها.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="چرا شستن دست‌ها مهم است؟">مشاهده</button></div></div>
+      </article>
+      <article class="card" data-category="آناتومی" data-title="دستگاه تنفس چگونه کار می‌کند">
+        <div class="thumb">〰<span class="tag">آناتومی</span></div>
+        <div class="card-body"><h3>دستگاه تنفس چگونه کار می‌کند؟</h3><p>آشنایی مقدماتی با مسیر ورود و خروج هوا.</p><div class="meta"><span>ویدئوی آموزشی</span><button class="play" data-title="دستگاه تنفس چگونه کار می‌کند؟">مشاهده</button></div></div>
+      </article>
+    </div>
+    <div class="empty" id="empty">محتوایی با این عبارت پیدا نشد.</div>
+  </section>
+  <section class="about" id="about"><div><h2>درباره وب‌سایت سینا</h2><p>سینا یک نمونه اولیه برای انتشار و دسته‌بندی ویدئوها و مطالب آموزشی پزشکی است. می‌توانی محتوای اختصاصی خودت را به این بخش‌ها اضافه کنی.</p></div><div><h2>هدف ما</h2><p>ارائه آموزش‌های قابل‌فهم، مسئولانه و مبتنی بر منابع معتبر؛ با دسترسی ساده برای مخاطبان.</p></div></section>
+  <div class="notice">توجه: مطالب این وب‌سایت صرفاً آموزشی هستند و جایگزین تشخیص، درمان یا توصیه پزشک و کادر درمان نیستند. در شرایط اورژانسی با خدمات فوریت‌های پزشکی محل زندگی خود تماس بگیرید.</div>
+</main>
+<footer>© سینا — پلتفرم آموزشی محتوای پزشکی</footer>
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-top"><strong id="modal-title">عنوان محتوا</strong><button class="close" id="close" aria-label="بستن">×</button></div><div class="video-placeholder"><div><div style="font-size:42px">▶</div><strong>جایگاه پخش ویدئو</strong><p style="font-size:13px;color:#c9dadd">برای پخش واقعی، لینک ویدئو یا فایل ویدئویی خود را به این بخش متصل کن.</p></div></div></div></div>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], filters=[...document.querySelectorAll('.filter')], empty=document.getElementById('empty');let category='همه';
+function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(category==='همه'||c.dataset.category===category)&&c.dataset.title.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;update()}));
+const modal=document.getElementById('modal');document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{document.getElementById('modal-title').textContent=b.dataset.title;modal.classList.add('show')}));document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body></html>
